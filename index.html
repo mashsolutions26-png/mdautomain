@@ -1305,7 +1305,7 @@ footer.ft{position:relative;isolation:isolate;overflow:hidden;margin:0 12px 12px
                 </div>
                 <div id="authUserMenu" class="flex items-center gap-3" style="display:none;">
 
-<a href="account.html#notifications" class="md-ic" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M14 21a2 2 0 0 1-4 0"/></svg><b id="mdBadge" hidden></b></a>
+<div style="position:relative"><button type="button" id="mdBell" aria-expanded="false" class="md-ic" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M14 21a2 2 0 0 1-4 0"/></svg><b id="mdBadge" hidden></b></button><div id="mdPanel" hidden><strong>Notifications</strong><div id="mdList">No notifications yet.</div></div></div>
 <a href="account.html" class="md-ic md-av" id="avatarBtn" aria-label="My account">U</a>
 <div hidden id="profileDropdown"><span id="dropdownUserName"></span><span id="dropdownUserEmail"></span><a id="logoutBtn" href="#"></a></div>
 </div>
@@ -2423,18 +2423,35 @@ try{firebase.analytics()}catch(e){}
         console.log('🧹 Click "Clear" button to delete all your chat messages');
         console.log('📞 "I WANT TO CONTACT ADMIN" - No auto reply, only admin can reply');
     </script>
-<style>.md-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:50%;color:#fff;border:1px solid #ffffff40}.md-av{background:#1463FF;font-weight:700;font-size:14px}#mdBadge{position:absolute;top:-3px;right:-3px;min-width:18px;border-radius:9px;background:#ef4444;font-size:11px;line-height:18px;text-align:center}#mdBadge[hidden]{display:none}</style>
+<style>.md-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:50%;color:#fff;border:1px solid #ffffff40}.md-av{background:#1463FF;font-weight:700;font-size:14px}#mdBadge{position:absolute;top:-3px;right:-3px;min-width:18px;border-radius:9px;background:#ef4444;font-size:11px;line-height:18px;text-align:center}#mdBadge[hidden]{display:none}#mdPanel{position:absolute;top:52px;right:0;width:min(320px,70vw);max-height:60vh;overflow-y:auto;background:#fff;color:#05153D;border-radius:12px;box-shadow:0 16px 40px #0006;padding:14px;z-index:60;font-size:14px}#mdPanel[hidden]{display:none}#mdList button{display:block;width:100%;text-align:left;padding:10px;border-top:1px solid #e6e9f2;color:#47516e}#mdList button.new{background:#eaf1ff;color:#05153D;font-weight:700}</style>
 <script>
 if(window.firebase&&firebase.apps.length)firebase.auth().onAuthStateChanged(u=>{
   const show=(id,on)=>{const e=document.getElementById(id);if(e)e.style.display=on?'flex':'none'};
   show('authUserMenu',u);show('mobileUserMenu',u);show('authButtons',!u);show('mobileAuthButtons',!u);
   if(!u)return;
   document.getElementById('avatarBtn').textContent=(u.displayName||u.email||'U')[0].toUpperCase();
-  firebase.database().ref('notifications/'+u.uid).on('value',s=>{
-    const n=Object.values(s.val()||{}).filter(x=>!x.read).length, b=document.getElementById('mdBadge');
+  const ref=firebase.database().ref('notifications/'+u.uid), list=document.getElementById('mdList');
+  ref.on('value',s=>{
+    const items=Object.entries(s.val()||{}).reverse(), n=items.filter(([,x])=>!x.read).length, b=document.getElementById('mdBadge');
     b.textContent=n;b.hidden=!n;
-  },()=>{});
+    if(!items.length){list.textContent='No notifications yet.';return}
+    list.replaceChildren(...items.map(([id,x])=>{
+      const row=document.createElement('button');
+      row.type='button';row.textContent=x.text;row.className=x.read?'':'new';
+      row.onclick=()=>{if(!x.read)ref.child(id).update({read:true}).catch(()=>{})};
+      return row;
+    }));
+  },()=>{list.textContent='Could not load notifications.'});
 });
+(()=>{
+  const bell=document.getElementById('mdBell'), panel=document.getElementById('mdPanel');
+  if(!bell)return;
+  const open=o=>{panel.hidden=!o;bell.setAttribute('aria-expanded',o)};
+  bell.addEventListener('click',e=>{e.stopPropagation();open(panel.hidden)});
+  panel.addEventListener('click',e=>e.stopPropagation());
+  document.addEventListener('click',()=>open(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+})();
 </script>
 </body>
 </html>

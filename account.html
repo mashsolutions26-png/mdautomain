@@ -2,24 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My account | MD AUTO ANALYZER</title>
+<title>My dashboard | MD AUTO ANALYZER</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#05153D;color:#eef2ff;font:15px/1.5 system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:20px}a{color:#8fb4ff}h2{font-size:18px;margin:0 0 12px}
-section{background:#0c2257;border-radius:14px;padding:18px;margin-top:16px}
-label{display:block;margin-bottom:10px}input{width:100%;padding:10px;border-radius:8px;border:1px solid #38508a;background:#05153D;color:#fff}
-input:read-only{opacity:.6}button,.btn{display:inline-block;background:#1463FF;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;text-decoration:none;margin:4px 6px 0 0}
-.item{border-top:1px solid #ffffff22;padding:12px 0}.on{color:#4ade80}.off{color:#f87171}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#e7eaf5;color:#05153D;font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}h2{margin:0 0 14px;font-size:20px}
+.wrap{max-width:1120px;margin:auto;padding:20px}
+.back{display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;font-weight:600;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
+aside,.panel{background:#fff;border-radius:14px;box-shadow:0 20px 40px #05153d14}
+aside{padding:24px 14px;text-align:center}.panel{padding:30px;min-height:560px;min-width:0}
+.pic{width:96px;height:96px;border-radius:50%;margin:auto;display:grid;place-items:center;background:#1463FF center/cover;color:#fff;font-size:32px;font-weight:800}
+nav{margin-top:18px;text-align:left}nav a{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:8px;color:#5b6683}
+nav a.sel{background:#1463FF;color:#fff;box-shadow:0 10px 20px #1463ff55}
+i{font-style:normal;width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#dce8ff;color:#1463FF;font-weight:800;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:34px}
+.card{display:flex;gap:16px;align-items:center;border:1px solid #e6e9f2;border-radius:10px;padding:26px 20px;box-shadow:0 8px 20px #05153d0d}
+.card i,.prod i{width:52px;height:52px;font-size:16px}.card div{flex:1;color:#5b6683}.card b{display:block;color:#05153D;font-size:18px}.card span{color:#1463FF;font-size:24px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}.prod{display:flex;gap:12px;align-items:center;font-weight:600;color:#47516e}
+input{width:100%;padding:11px;border:1px solid #cdd3e4;border-radius:8px;font:inherit}input:read-only{background:#f1f3f9}label{display:block;margin-bottom:12px;max-width:420px}
+button,.btn{display:inline-block;background:#1463FF;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:600 14px inherit;cursor:pointer;margin:6px 6px 0 0}
+#logout{background:#fff;color:#5b6683;border:1px solid #dde1ee}
+.item{border-top:1px solid #e6e9f2;padding:14px 0}.on{color:#0a8f4a}.off{color:#c62828}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.panel{padding:18px;min-height:0}}
+@media(min-width:761px){.wrap{max-width:none;min-height:100vh;padding:24px 32px;display:flex;flex-direction:column}.back{align-self:flex-start}.grid{flex:1;grid-template-columns:300px 1fr;align-items:stretch}.panel{padding:44px}body{font-size:17px}.pic{width:120px;height:120px}nav a{padding:13px 16px}.card{padding:38px 30px}.card i,.prod i{width:64px;height:64px;font-size:19px}.prods{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px}}
 </style>
 </head>
 <body>
-<main hidden>
-<a href="index.html">Back to home</a>
-<h1>My account</h1>
-<section><h2>Profile</h2>
+<div class="wrap" hidden id="app">
+<a class="back" href="index.html">← Back to main site</a>
+<div class="grid">
+<aside>
+<div class="pic" id="pic"></div>
+<h3 id="hello"></h3>
+<button id="logout">Log out</button>
+<nav>
+<a href="#home"><i>⌂</i>Dashboard</a>
+<a href="#profile"><i>☺</i>My account</a>
+<a href="#orders"><i>≡</i>Purchase history</a>
+<a href="#notifications"><i>!</i>Notifications</a>
+<a href="help.html?from=main"><i>?</i>Support</a>
+</nav>
+</aside>
+<main class="panel">
+<section id="home">
+<div class="cards">
+<a class="card" href="#profile"><i>☺</i><div><b>My account</b>Edit your details or reset password.</div><span>→</span></a>
+<a class="card" href="#orders"><i>★</i><div><b>VIP status</b><em id="vip">No active VIP plan.</em></div><span>→</span></a>
+</div>
+<h2>Our products</h2>
+<div class="prods">
+<a class="prod" href="index.html#pricing"><i>14D</i>VIP 14 Days</a>
+<a class="prod" href="index.html#pricing"><i>1M</i>VIP 1 Month</a>
+<a class="prod" href="index.html#pricing"><i>∞</i>Lifetime VIP</a>
+<a class="prod" href="index.html#pricing"><i>↗</i>Chart Analyzer</a>
+<a class="prod" href="index.html#about"><i>±</i>Lot Size Calculator</a>
+<a class="prod" href="https://t.me/md_analyzer_admin" target="_blank" rel="noopener"><i>✈</i>Telegram support</a>
+</div>
+</section>
+<section id="profile">
+<h2>My account</h2>
 <form id="form">
 <label>Name<input id="name" required></label>
 <label>Email<input id="email" readonly></label>
@@ -27,29 +73,74 @@ input:read-only{opacity:.6}button,.btn{display:inline-block;background:#1463FF;c
 <label>Phone<input id="phone" type="tel"></label>
 <button>Save changes</button><button type="button" id="reset">Reset password</button>
 <p id="msg" role="status"></p>
-</form></section>
+</form>
+</section>
+<section id="orders"><h2>Purchase history</h2><div id="history">No purchases yet.</div><a class="btn" href="index.html#pricing">View VIP plans</a></section>
 <section id="notifications"><h2>Notifications</h2><div id="notes">No notifications yet.</div></section>
-<section><h2>Purchase history</h2><div id="history">No purchases yet.</div>
-<a class="btn" href="index.html#pricing">View VIP plans</a></section>
-<button id="logout">Log out</button>
 </main>
+</div>
+</div>
 <script>
 firebase.initializeApp({apiKey:"AIzaSyDgbn-TAIIi2qE2kUDS4upjTsNWdcf_PK0",authDomain:"mdauto-80849.firebaseapp.com",projectId:"mdauto-80849",appId:"1:1079900837465:web:b4f889dc3e7fced80ec348",databaseURL:"https://mdauto-80849-default-rtdb.firebaseio.com"});
 const auth=firebase.auth(),db=firebase.database(),$=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
 const say=t=>$('msg').textContent=t;
 
+function route(){
+  const id=['profile','orders','notifications'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('sel',a.hash==='#'+id));
+}
+addEventListener('hashchange',route);route();
+
+function who(user,name){
+  const n=name||user.displayName||(user.email||'User').split('@')[0];
+  $('hello').textContent=n;
+  if(user.photoURL){$('pic').style.backgroundImage='url("'+encodeURI(user.photoURL)+'")';$('pic').textContent=''}
+  else $('pic').textContent=n[0].toUpperCase();
+}
+
 auth.onAuthStateChanged(async user=>{
   if(!user)return location.replace('auth.html#login');
-  document.querySelector('main').hidden=false;
+  $('app').hidden=false;who(user);
   const ref=db.ref('users/'+user.uid);
   $('email').value=user.email||'';
   $('name').value=user.displayName||'';
   $('reset').hidden=!user.providerData.some(p=>p.providerId==='password');
-  try{
-    const d=(await ref.once('value')).val()||{};
-    $('name').value=d.name||user.displayName||'';$('tg').value=d.telegramId||'';$('phone').value=d.phone||'';
-  }catch(e){say('Could not load your details: '+e.message);$('form').querySelector('button').disabled=true}
+
+  db.ref('purchases/'+user.uid).on('value',s=>{
+    const list=Object.values(s.val()||{}).sort((a,b)=>String(b.startAt).localeCompare(String(a.startAt)));
+    let active='';
+    const rows=list.map(p=>{
+      const life=p.endAt==='lifetime';
+      const days=life?Infinity:Math.ceil((new Date(p.endAt+'T23:59:59')-Date.now())/864e5);
+      const state=life?'Active':days>0?'Active, '+days+' days left':'Expired';
+      if(days>0&&!active)active=p.plan+': '+state;
+      const box=el('div','','item');
+      box.append(el('strong',p.plan+(p.price?' - $'+p.price:'')),
+        el('div','Started '+p.startAt+(life?', lifetime':', ends '+p.endAt)),
+        el('div',state,days>0?'on':'off'));
+      if(!life){
+        const a=el('a','Renew','btn');a.target='_blank';a.rel='noopener';
+        a.href='https://t.me/md_analyzer_admin?text='+encodeURIComponent('I want to renew '+p.plan+'. Account: '+user.email);
+        box.append(a);
+      }
+      return box;
+    });
+    $('vip').textContent=active||'No active VIP plan.';
+    if(rows.length)$('history').replaceChildren(...rows);else $('history').textContent='No purchases yet.';
+  },e=>$('history').textContent='Could not load purchases: '+e.message);
+
+  const nref=db.ref('notifications/'+user.uid);
+  nref.on('value',s=>{
+    const list=Object.entries(s.val()||{}).reverse();
+    if(!list.length)return $('notes').textContent='No notifications yet.';
+    $('notes').replaceChildren(...list.map(([id,n])=>{
+      const box=el('div',n.text,'item');
+      if(!n.read){const b=el('button','Mark as read');b.onclick=()=>nref.child(id).update({read:true}).catch(e=>say(e.message));box.append(el('br',''),b)}
+      return box;
+    }));
+  },e=>$('notes').textContent='Could not load notifications: '+e.message);
 
   $('form').onsubmit=async e=>{
     e.preventDefault();
@@ -57,40 +148,14 @@ auth.onAuthStateChanged(async user=>{
     try{
       await ref.update({name,telegramId:$('tg').value.trim(),phone:$('phone').value.trim()});
       await user.updateProfile({displayName:name});
-      say('Changes saved.');
+      who(user,name);say('Changes saved.');
     }catch(err){say('Could not save: '+err.message)}
   };
   $('reset').onclick=()=>auth.sendPasswordResetEmail(user.email).then(()=>say('Password reset email sent.'),e=>say(e.message));
-
-  db.ref('purchases/'+user.uid).on('value',s=>{
-    const list=Object.values(s.val()||{}).sort((a,b)=>String(b.startAt).localeCompare(String(a.startAt)));
-    if(!list.length)return $('history').textContent='No purchases yet.';
-    $('history').replaceChildren(...list.map(p=>{
-      const life=p.endAt==='lifetime';
-      const days=life?Infinity:Math.ceil((new Date(p.endAt+'T23:59:59')-Date.now())/864e5);
-      const box=el('div','','item');
-      box.append(el('strong',p.plan+(p.price?' - $'+p.price:'')),
-        el('div','Started '+p.startAt+(life?', lifetime':', ends '+p.endAt)),
-        el('div',life?'Active':days>0?'Active, '+days+' days left':'Expired',days>0?'on':'off'));
-      if(!life){
-        const a=el('a','Renew','btn');a.target='_blank';a.rel='noopener';
-        a.href='https://t.me/md_analyzer_admin?text='+encodeURIComponent('I want to renew '+p.plan+'. Account: '+user.email);
-        box.append(a);
-      }
-      return box;
-    }));
-  },e=>$('history').textContent='Could not load purchases: '+e.message);
-
-  const nref=db.ref('notifications/'+user.uid);
-  nref.on('value',s=>{
-    const list=Object.entries(s.val()||{}).reverse();
-    if(!list.length)return;
-    $('notes').replaceChildren(...list.map(([id,n])=>{
-      const box=el('div',n.text,'item');
-      if(!n.read){const b=el('button','Mark as read');b.onclick=()=>nref.child(id).update({read:true}).catch(e=>say(e.message));box.append(el('br',''),b)}
-      return box;
-    }));
-  },e=>$('notes').textContent='Could not load notifications: '+e.message);
+  try{
+    const d=(await ref.once('value')).val()||{};
+    who(user,d.name);$('name').value=d.name||user.displayName||'';$('tg').value=d.telegramId||'';$('phone').value=d.phone||'';
+  }catch(e){say('Could not load your details: '+e.message);$('form').querySelector('button').disabled=true}
 });
 $('logout').onclick=()=>auth.signOut();
 </script>
