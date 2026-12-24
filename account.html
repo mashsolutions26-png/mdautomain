@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My account | MD AUTO ANALYZER</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05153D;color:#eef2ff;font:15px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px}a{color:#8fb4ff}h2{font-size:18px;margin:0 0 12px}
+section{background:#0c2257;border-radius:14px;padding:18px;margin-top:16px}
+label{display:block;margin-bottom:10px}input{width:100%;padding:10px;border-radius:8px;border:1px solid #38508a;background:#05153D;color:#fff}
+input:read-only{opacity:.6}button,.btn{display:inline-block;background:#1463FF;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;text-decoration:none;margin:4px 6px 0 0}
+.item{border-top:1px solid #ffffff22;padding:12px 0}.on{color:#4ade80}.off{color:#f87171}
+</style>
+</head>
+<body>
+<main hidden>
+<a href="index.html">Back to home</a>
+<h1>My account</h1>
+<section><h2>Profile</h2>
+<form id="form">
+<label>Name<input id="name" required></label>
+<label>Email<input id="email" readonly></label>
+<label>Telegram username or ID<input id="tg"></label>
+<label>Phone<input id="phone" type="tel"></label>
+<button>Save changes</button><button type="button" id="reset">Reset password</button>
+<p id="msg" role="status"></p>
+</form></section>
+<section id="notifications"><h2>Notifications</h2><div id="notes">No notifications yet.</div></section>
+<section><h2>Purchase history</h2><div id="history">No purchases yet.</div>
+<a class="btn" href="index.html#pricing">View VIP plans</a></section>
+<button id="logout">Log out</button>
+</main>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyDgbn-TAIIi2qE2kUDS4upjTsNWdcf_PK0",authDomain:"mdauto-80849.firebaseapp.com",projectId:"mdauto-80849",appId:"1:1079900837465:web:b4f889dc3e7fced80ec348",databaseURL:"https://mdauto-80849-default-rtdb.firebaseio.com"});
+const auth=firebase.auth(),db=firebase.database(),$=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const say=t=>$('msg').textContent=t;
+
+auth.onAuthStateChanged(async user=>{
+  if(!user)return location.replace('auth.html#login');
+  document.querySelector('main').hidden=false;
+  const ref=db.ref('users/'+user.uid);
+  $('email').value=user.email||'';
+  $('name').value=user.displayName||'';
+  $('reset').hidden=!user.providerData.some(p=>p.providerId==='password');
+  try{
+    const d=(await ref.once('value')).val()||{};
+    $('name').value=d.name||user.displayName||'';$('tg').value=d.telegramId||'';$('phone').value=d.phone||'';
+  }catch(e){say('Could not load your details: '+e.message);$('form').querySelector('button').disabled=true}
+
+  $('form').onsubmit=async e=>{
+    e.preventDefault();
+    const name=$('name').value.trim();
+    try{
+      await ref.update({name,telegramId:$('tg').value.trim(),phone:$('phone').value.trim()});
+      await user.updateProfile({displayName:name});
+      say('Changes saved.');
+    }catch(err){say('Could not save: '+err.message)}
+  };
+  $('reset').onclick=()=>auth.sendPasswordResetEmail(user.email).then(()=>say('Password reset email sent.'),e=>say(e.message));
+
+  db.ref('purchases/'+user.uid).on('value',s=>{
+    const list=Object.values(s.val()||{}).sort((a,b)=>String(b.startAt).localeCompare(String(a.startAt)));
+    if(!list.length)return $('history').textContent='No purchases yet.';
+    $('history').replaceChildren(...list.map(p=>{
+      const life=p.endAt==='lifetime';
+      const days=life?Infinity:Math.ceil((new Date(p.endAt+'T23:59:59')-Date.now())/864e5);
+      const box=el('div','','item');
+      box.append(el('strong',p.plan+(p.price?' - $'+p.price:'')),
+        el('div','Started '+p.startAt+(life?', lifetime':', ends '+p.endAt)),
+        el('div',life?'Active':days>0?'Active, '+days+' days left':'Expired',days>0?'on':'off'));
+      if(!life){
+        const a=el('a','Renew','btn');a.target='_blank';a.rel='noopener';
+        a.href='https://t.me/md_analyzer_admin?text='+encodeURIComponent('I want to renew '+p.plan+'. Account: '+user.email);
+        box.append(a);
+      }
+      return box;
+    }));
+  },e=>$('history').textContent='Could not load purchases: '+e.message);
+
+  const nref=db.ref('notifications/'+user.uid);
+  nref.on('value',s=>{
+    const list=Object.entries(s.val()||{}).reverse();
+    if(!list.length)return;
+    $('notes').replaceChildren(...list.map(([id,n])=>{
+      const box=el('div',n.text,'item');
+      if(!n.read){const b=el('button','Mark as read');b.onclick=()=>nref.child(id).update({read:true}).catch(e=>say(e.message));box.append(el('br',''),b)}
+      return box;
+    }));
+  },e=>$('notes').textContent='Could not load notifications: '+e.message);
+});
+$('logout').onclick=()=>auth.signOut();
+</script>
+</body>
+</html>
