@@ -1262,6 +1262,7 @@ footer.ft{position:relative;isolation:isolate;overflow:hidden;margin:0 12px 12px
 <style>.md-acc summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none}.md-acc summary::-webkit-details-marker{display:none}.md-acc summary::after{content:"+"}.md-acc[open] summary::after{content:"-"}</style>
 <style>#contactAdminBtn{color:#fff!important}</style>
 <style>@media(max-width:1023px){#avatarBtn{display:none}}</style>
+<style>.chat-toggle .notification-badge{width:auto;min-width:36px;height:22px;padding:0 7px;border-radius:999px;white-space:nowrap;align-items:center;justify-content:center;gap:4px;font-size:11px;line-height:22px}.chat-toggle .notification-badge.show{display:inline-flex}</style>
 </head>
 <body>
 
@@ -1864,9 +1865,27 @@ try{firebase.analytics()}catch(e){}
                 e => { listening = false; console.error('chat:', e.message); chatError = errorText(e); paintChat(); });
         }
 
+        // analyzer login, read from the member's own purchase records
+        let loginInfo = null, loginRef = null;
+        firebase.auth().onAuthStateChanged(user => {
+            if (loginRef) loginRef.off();
+            loginRef = null; loginInfo = null;
+            if (!user) return paintChat();
+            loginRef = db.ref('purchases/' + user.uid);
+            loginRef.on('value', s => {
+                const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(new Date());
+                loginInfo = Object.values(s.val() || {})
+                    .filter(p => p.login && (p.endAt === 'lifetime' || p.endAt >= today))
+                    .map(p => p.login).sort((a, b) => b.createdAt - a.createdAt)[0] || null;
+                paintChat();
+            }, e => console.error('login details:', e.message));
+        });
+        const loginBubbles = () => loginInfo ? [bubble('msg-admin', '🔑 Your Chart Analyzer Login\nLink: https://mdvip-bot.github.io/mdanalyzer/analyzer.html\nEmail: ' + loginInfo.email + '\nPassword: ' + loginInfo.password)] : [];
+
         function paintChat() {
             const n = unread().length;
-            notificationBadge.textContent = n > 9 ? '9+' : n;
+            notificationBadge.innerHTML = '<i class="fas fa-envelope" aria-hidden="true"></i> ' + (n > 9 ? '9+' : n);
+            toggleBtn.setAttribute('aria-label', n ? 'Chat assistant, ' + n + ' new messages' : 'Chat assistant');
             notificationBadge.classList.toggle('show', n > 0);
             contactBtn.textContent = adminMode ? '← Back to auto help' : n ? '💬 New reply from admin (' + n + ')' : '🎧 Contact admin';
             chatClearBtn.style.display = adminMode ? 'none' : '';
@@ -1886,7 +1905,7 @@ try{firebase.analytics()}catch(e){}
                     b.addEventListener('click', () => askHelp(item.q, item));
                     quick.appendChild(b);
                 });
-                messages.replaceChildren(welcome, ...helpLog.map(m => bubble(m.cls, m.text)), quick);
+                messages.replaceChildren(welcome, ...loginBubbles(), ...helpLog.map(m => bubble(m.cls, m.text)), quick);
             }
             messages.scrollTop = messages.scrollHeight;
             markRead();
