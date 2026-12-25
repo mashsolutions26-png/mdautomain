@@ -208,6 +208,19 @@ $('burger').onclick=()=>menu($('menu').hidden);
 $('menu').onclick=e=>{if(e.target.closest('a'))menu(false)};
 $('mlogout').onclick=e=>{e.preventDefault();auth.signOut()};
 </script>
+<script>
+/* Save login details so admin.html can list members */
+firebase.auth().onAuthStateChanged(u=>{
+  if(!u)return;
+  const d={email:u.email||'',provider:(u.providerData[0]||{}).providerId||'',
+    createdAt:Date.parse(u.metadata.creationTime)||null,lastLogin:firebase.database.ServerValue.TIMESTAMP};
+  const ref=firebase.database().ref('users/'+u.uid);
+  ref.update(d).catch(e=>console.error('profile sync:',e.message));
+  const beat=()=>{if(!document.hidden&&firebase.auth().currentUser)ref.child('lastSeenAt').set(firebase.database.ServerValue.TIMESTAMP).catch(()=>{})};
+  beat();clearInterval(window.mdBeat);window.mdBeat=setInterval(beat,60000);
+  if(u.displayName)ref.child('name').transaction(n=>n===null?u.displayName:undefined);
+});
+</script>
 <style id="calm">*,*::before,*::after{animation:none!important;transition:color .15s,background-color .15s,border-color .15s!important}</style>
 </body>
 </html>

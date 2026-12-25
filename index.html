@@ -1260,6 +1260,8 @@ footer.ft{position:relative;isolation:isolate;overflow:hidden;margin:0 12px 12px
 </style>
 <style>.md-logo{display:block;height:46px;width:auto;max-width:100%}.ft-logo .md-logo{height:70px}@media(max-width:640px){.md-logo{height:36px}.ft-logo .md-logo{height:58px}}</style>
 <style>.md-acc summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none}.md-acc summary::-webkit-details-marker{display:none}.md-acc summary::after{content:"+"}.md-acc[open] summary::after{content:"-"}</style>
+<style>#contactAdminBtn{color:#fff!important}</style>
+<style>@media(max-width:1023px){#avatarBtn{display:none}}</style>
 </head>
 <body>
 
@@ -1329,8 +1331,8 @@ footer.ft{position:relative;isolation:isolate;overflow:hidden;margin:0 12px 12px
             </div>
             <div id="mobileUserMenu" style="display:none;" class="flex flex-col gap-3 pt-2 border-t border-orange-500/10 mt-1">
                 
-                <details class="md-acc"><summary class="text-slate-300">Account</summary>
-<div class="flex flex-col pl-4"><a href="account.html#home" class="text-slate-300 py-2">Dashboard</a><a href="account.html#profile" class="text-slate-300 py-2">My account</a><a href="account.html#orders" class="text-slate-300 py-2">Purchase history</a><a href="account.html#notifications" class="text-slate-300 py-2">Notifications</a><a href="help.html?from=main" class="text-slate-300 py-2">Support</a><a href="#" id="mobileLogoutBtn" class="flex items-center gap-2 py-2 text-red-400"><i class="fas fa-sign-out-alt"></i> Logout</a></div></details>
+                <a href="account.html" class="text-slate-300 py-2">Account</a>
+<a href="#" id="mobileLogoutBtn" class="flex items-center gap-2 py-2 text-red-400"><i class="fas fa-sign-out-alt"></i> Logout</a>
             </div>
         </div>
     </div>
@@ -1429,7 +1431,7 @@ footer.ft{position:relative;isolation:isolate;overflow:hidden;margin:0 12px 12px
                 <p class="text-slate-400 mt-4 text-lg">Flexible features designed for every scale of quantitative trading.</p>
             </div>
             
-            <div class="vg"><div class="vc"><h3>14 Days</h3><strong>$15</strong><p>About $1.07 a day. Good for trying VIP.</p><ul><li>4 Confirmations Signal Engine (Manual)</li><li>Full live signals with Load on Chart</li><li>SMC zones and layers on your chart</li><li>VIP-only update notifications</li><li>VIP member badge</li></ul><a href="vip.html">Choose 14 Days</a></div><div class="vc"><h3>1 Month</h3><strong>$25</strong><p>About $0.83 a day. For regular traders.</p><ul><li>Everything in 14 Days included</li><li>Auto Chart Analyzer</li><li>Support for any broker</li><li>7 Confirmations Signal Engine</li><li>Gold Killer (Real-Time BUY / SELL), Standard Access</li><li>Multi-timeframe analysis alerts</li><li>Daily market recap &amp; setups</li><li>Priority Support</li></ul><a href="vip.html">Choose 1 Month</a></div><div class="vc"><span class="vpop">POPULAR</span><h3>Lifetime VIP</h3><strong>$199</strong><p>Pay once, never expires. Costs about the same as 8 monthly payments.</p><ul><li>Everything in 1 Month included</li><li>Full Gold Killer (Real-Time BUY / SELL) Engine</li><li>Advanced 7 Confirmations Signal Engine (Auto &amp; Manual)</li><li>Full Support for any broker (MT4/MT5 &amp; TradingView)</li><li>24/7 Direct Priority Support</li><li>Permanent Lifetime Access (No renewals)</li><li>All Future Feature Updates &amp; Beta Access</li><li>Exclusive VIP Member Badge (Lifetime Edition)</li><li>Private Lifetime VIP Community Access</li></ul><a href="vip.html">Choose Lifetime VIP</a></div></div><p class="vn">Free accounts get one analysis. Pay with USDT (TRC20 or BEP20).</p><div class="pricing-grid" id="pricingGrid">
+            <div class="vg"><div class="vc" data-shop="d14"><h3>14 Days</h3><strong>$15</strong><p>About $1.07 a day. Good for trying VIP.</p><ul><li>4 Confirmations Signal Engine (Manual)</li><li>Full live signals with Load on Chart</li><li>SMC zones and layers on your chart</li><li>VIP-only update notifications</li><li>VIP member badge</li></ul><a href="vip.html">Choose 14 Days</a></div><div class="vc" data-shop="m1"><h3>1 Month</h3><strong>$25</strong><p>About $0.83 a day. For regular traders.</p><ul><li>Everything in 14 Days included</li><li>Auto Chart Analyzer</li><li>Support for any broker</li><li>7 Confirmations Signal Engine</li><li>Gold Killer (Real-Time BUY / SELL), Standard Access</li><li>Multi-timeframe analysis alerts</li><li>Daily market recap &amp; setups</li><li>Priority Support</li></ul><a href="vip.html">Choose 1 Month</a></div><div class="vc" data-shop="life"><span class="vpop">POPULAR</span><h3>Lifetime VIP</h3><strong>$199</strong><p>Pay once, never expires. Costs about the same as 8 monthly payments.</p><ul><li>Everything in 1 Month included</li><li>Full Gold Killer (Real-Time BUY / SELL) Engine</li><li>Advanced 7 Confirmations Signal Engine (Auto &amp; Manual)</li><li>Full Support for any broker (MT4/MT5 &amp; TradingView)</li><li>24/7 Direct Priority Support</li><li>Permanent Lifetime Access (No renewals)</li><li>All Future Feature Updates &amp; Beta Access</li><li>Exclusive VIP Member Badge (Lifetime Edition)</li><li>Private Lifetime VIP Community Access</li></ul><a href="vip.html">Choose Lifetime VIP</a></div></div><form id="cpForm" class="cp"><input id="cpCode" maxlength="30" placeholder="Coupon code" aria-label="Coupon code"><button>Apply</button><p id="cpMsg" role="status"></p></form><p class="vn">Free accounts get one analysis. Pay with USDT (TRC20 or BEP20).</p><div class="pricing-grid" id="pricingGrid">
                 <!-- Plan 1: Starter -->
                 <div class="price-card" data-plan="1">
                     <div class="price-card-top">
@@ -1538,7 +1540,7 @@ footer.ft{position:relative;isolation:isolate;overflow:hidden;margin:0 12px 12px
   <h2>Get Started in <span>Four Simple Steps.</span></h2>
   <p class="hw-sub">From choosing your plan to reading your first chart, we’ve made the process simple.</p>
   <ol>
-    <li><span class="hw-num">01</span><div class="hw-card"><i class="fas fa-bag-shopping" aria-hidden="true"></i><h3>Choose your plan</h3><p>Compare the 14 day, 1 month and lifetime VIP packages and pick the one that suits you.</p></div></li>
+    <li><span class="hw-num">01</span><div class="hw-card"><i class="fas fa-bag-shopping" aria-hidden="true"></i><h3>Choose your plan</h3><p>Compare the VIP packages and pick the one that suits you.</p></div></li>
     <li><span class="hw-num">02</span><div class="hw-card"><i class="fas fa-credit-card" aria-hidden="true"></i><h3>Pay with USDT</h3><p>Complete your payment in USDT on the TRC20 or BEP20 network. Check the network before you send.</p></div></li>
     <li><span class="hw-num">03</span><div class="hw-card"><i class="fas fa-unlock-keyhole" aria-hidden="true"></i><h3>Receive VIP access</h3><p>Once your payment is confirmed, your VIP features are activated.</p></div></li>
     <li><span class="hw-num">04</span><div class="hw-card"><i class="fas fa-chart-line" aria-hidden="true"></i><h3>Start analyzing</h3><p>Open the Chart Analyzer, explore key zones and live signals, and plan your levels.</p></div></li>
@@ -1582,7 +1584,7 @@ footer.ft{position:relative;isolation:isolate;overflow:hidden;margin:0 12px 12px
                 </div>
             </div>
             <div class="chat-messages" id="chatMessages">
-                <div class="msg-bot" id="chatbotWelcomeMsg">👋 Hey! I'm Assistant, your AI quantitative trading assistant. Ask me about signals, strategies, or anything!</div>
+                <div class="msg-bot" id="chatbotWelcomeMsg">👋 Hi! Pick a question below, or tap "Contact admin" to chat with our team.</div>
             </div>
             <button class="contact-admin-btn" id="contactAdminBtn">
                 <i class="fas fa-headset"></i> I WANT TO CONTACT ADMIN
@@ -1790,7 +1792,7 @@ try{firebase.analytics()}catch(e){}
                     }
                     document.getElementById('chatbotNameDisplay').textContent = data.name || 'Assistant';
                     document.getElementById('chatbotTitleDisplay').textContent = data.title || 'AI Quant Assistant';
-                    document.getElementById('chatbotWelcomeMsg').textContent = data.welcome || '👋 Hey! I\'m Assistant, your AI quantitative trading assistant. Ask me about signals, strategies, or anything!';
+                    document.getElementById('chatbotWelcomeMsg').textContent = data.welcome || '👋 Hi! Pick a question below, or tap "Contact admin" to chat with our team.';
                     
                     if (data.quickReplies) {
                         const replies = data.quickReplies.split(',').map(r => r.trim());
@@ -1807,479 +1809,176 @@ try{firebase.analytics()}catch(e){}
         loadChatbotData();
 
         // ============================================================
-        // 🔥 CHATBOT - FIXED: No duplicate, No clear issue
+        // CHAT: auto help (not saved) + private admin chat (supportChat/{uid})
         // ============================================================
         const toggleBtn = document.getElementById('chatToggleBtn');
         const panel = document.getElementById('chatPanel');
-        const chatCloseBtn = document.getElementById('chatCloseBtn');
         const chatClearBtn = document.getElementById('chatClearBtn');
+        const contactBtn = document.getElementById('contactAdminBtn');
         const input = document.getElementById('chatInput');
-        const sendBtn = document.getElementById('chatSendBtn');
         const messages = document.getElementById('chatMessages');
         const notificationBadge = document.getElementById('chatNotificationBadge');
-        let unreadAdminMessages = 0;
-        let isContactAdminMode = false;
-        let isProcessingMessage = false;
-        let messageIdSet = new Set();
-        let isChatLoaded = false;
-        let hasContactedAdmin = false;
-        let isFirstLoad = true;
+        const welcome = document.getElementById('chatbotWelcomeMsg');
+
+        // prices are filled in live by the package script lower down
+        const defaultReplies = {
+            "how much is the pricing?": "💲 See the VIP packages in the pricing section of this page."
+        };
+        const HELP = [
+            { q: 'VIP prices', keys: ['price','pricing','how much','package','gana','mila'], a: () => defaultReplies['how much is the pricing?'] },
+            { q: 'How do I buy VIP?', keys: ['buy','pay','purchase','upgrade','usdt','ganna'], a: () => '1. Log in\n2. Open the VIP page (vip.html) and choose a package\n3. Send the USDT (TRC20 or BEP20) payment\n4. Submit your TXID there\nVIP turns on after an admin approves the payment.' },
+            { q: 'Free vs VIP', keys: ['free','vip','difference','limit'], a: () => 'Standard accounts get one free analysis. VIP removes the limit and unlocks every live signal.' },
+            { q: 'My payment is pending', keys: ['pending','approve','not active','txid','order'], a: () => 'An admin checks each payment by hand. Your order status is on the VIP page. If you need help, tap "Contact admin" and send your Order ID.' },
+            { q: 'Refund policy', keys: ['refund','cancel'], a: () => 'Please read the refund policy page: refund.html' }
+        ];
+
+        let adminMode = false, thread = {}, threadRef = null, chatUid = null, sending = false;
+        let helpLog = [];   // auto help stays in this browser only
+        let chatError = '';
+        const errorText = e => /permission.denied/i.test((e.code || '') + ' ' + e.message)
+            ? 'Admin chat is not available yet (PERMISSION_DENIED). The site owner needs to publish the new database rules.'
+            : 'Message not sent: ' + e.message;
+
+        function bubble(cls, text) {
+            const d = document.createElement('div');
+            d.className = cls;
+            d.style.whiteSpace = 'pre-line';
+            d.textContent = text;
+            return d;
+        }
+        const threadList = () => Object.values(thread.messages || {}).sort((a, b) => (a.at || 0) - (b.at || 0));
+        const unread = () => threadList().filter(m => m.from === 'admin' && (m.at || 0) > (thread.userReadAt || 0));
+
+        function markRead() {
+            const list = unread();
+            if (adminMode && list.length && panel.classList.contains('open') && !document.hidden)
+                threadRef.child('userReadAt').set(list[list.length - 1].at).catch(() => {});
+        }
+
+        // Firebase drops a listener for good after an error, so attach it again when needed
+        let listening = false;
+        function listenThread() {
+            if (!threadRef || listening) return;
+            listening = true;
+            threadRef.on('value', s => { chatError = ''; thread = s.val() || {}; paintChat(); },
+                e => { listening = false; console.error('chat:', e.message); chatError = errorText(e); paintChat(); });
+        }
+
+        function paintChat() {
+            const n = unread().length;
+            notificationBadge.textContent = n > 9 ? '9+' : n;
+            notificationBadge.classList.toggle('show', n > 0);
+            contactBtn.textContent = adminMode ? '← Back to auto help' : n ? '💬 New reply from admin (' + n + ')' : '🎧 Contact admin';
+            chatClearBtn.style.display = adminMode ? 'none' : '';
+            input.placeholder = adminMode ? 'Message the admin…' : 'Type your question…';
+
+            if (adminMode) {
+                messages.replaceChildren(bubble('msg-bot', 'You are chatting with the admin team. Send your message and we will reply here.'),
+                    ...threadList().map(m => bubble(m.from === 'admin' ? 'msg-admin' : 'msg-user', m.text)),
+                    ...(chatError ? [bubble('msg-bot', '⚠️ ' + chatError)] : []));
+            } else {
+                const quick = document.createElement('div');
+                quick.className = 'quick-btn-group';
+                HELP.forEach(item => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = item.q;
+                    b.addEventListener('click', () => askHelp(item.q, item));
+                    quick.appendChild(b);
+                });
+                messages.replaceChildren(welcome, ...helpLog.map(m => bubble(m.cls, m.text)), quick);
+            }
+            messages.scrollTop = messages.scrollHeight;
+            markRead();
+        }
+
+        function askHelp(text, item) {
+            const t = text.toLowerCase();
+            const hit = item || HELP.find(x => x.keys.some(k => t.includes(k)));
+            helpLog.push({ cls: 'msg-user', text });
+            helpLog.push({ cls: 'msg-bot', text: hit ? hit.a() : 'Sorry, I do not have an answer for that. Tap "Contact admin" to ask our team.' });
+            paintChat();
+        }
+
+        // Firebase needs a moment to restore a saved login, so wait before deciding
+        const authKnown = new Promise(done => { auth.onAuthStateChanged(() => done()); });
+        const goLogin = () => { window.location.href = 'auth.html#login'; };
+
+        // "Choose plan" buttons in the pricing section need a login too
+        document.getElementById('pricing').addEventListener('click', async e => {
+            const link = e.target.closest('.vc a[href]');
+            if (!link) return;
+            e.preventDefault();
+            const target = link.href;
+            await authKnown;
+            if (auth.currentUser) window.location.href = target; else goLogin();
+        });
+
+        async function openAdminChat() {
+            await authKnown;
+            if (!auth.currentUser) return goLogin();
+            adminMode = true;
+            listenThread();
+            paintChat();
+            input.focus();
+        }
+
+        async function sendToAdmin(text) {
+            const user = auth.currentUser;
+            if (!user || sending) return;
+            sending = true;
+            input.value = '';
+            chatError = '';
+            try {
+                const saved = (await db.ref('users/' + user.uid + '/name').once('value').catch(() => null))?.val();
+                const key = threadRef.child('messages').push().key;
+                await threadRef.update({
+                    name: saved || user.displayName || (user.email || 'Member').split('@')[0],
+                    email: user.email || '',
+                    updatedAt: firebase.database.ServerValue.TIMESTAMP,
+                    ['messages/' + key]: { from: 'user', text, at: firebase.database.ServerValue.TIMESTAMP }
+                });
+                listenThread();   // the message was saved, so reading may work again
+            } catch (e) {
+                console.error('chat:', e.message);
+                input.value = text;
+                chatError = errorText(e);
+                paintChat();
+            }
+            sending = false;
+        }
+
+        function handleSend() {
+            const text = input.value.trim().slice(0, 1000);
+            if (!text) return;
+            if (adminMode) return sendToAdmin(text);
+            input.value = '';
+            askHelp(text);
+        }
 
         toggleBtn.addEventListener('click', () => {
             panel.classList.toggle('open');
-            if (panel.classList.contains('open')) {
-                markAllAdminMessagesAsRead();
-            }
+            if (panel.classList.contains('open') && unread().length) adminMode = true;
+            paintChat();
         });
-        chatCloseBtn.addEventListener('click', () => panel.classList.remove('open'));
-        if (window.innerWidth > 900) setTimeout(() => panel.classList.add('open'), 1200);
+        document.getElementById('chatCloseBtn').addEventListener('click', () => panel.classList.remove('open'));
+        contactBtn.addEventListener('click', () => { if (adminMode) { adminMode = false; paintChat(); } else openAdminChat(); });
+        chatClearBtn.addEventListener('click', () => { helpLog = []; paintChat(); });
+        document.getElementById('chatSendBtn').addEventListener('click', handleSend);
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleSend(); } });
+        document.addEventListener('visibilitychange', () => { if (threadRef) markRead(); });
 
-        // ============================================================
-        // 🔥 CLEAR ALL HISTORY - Only clear current user's messages
-        // ============================================================
-        chatClearBtn.addEventListener('click', function() {
-            const currentUser = getSenderName();
-            if (!currentUser || currentUser === 'Guest') {
-                alert('Please login or register to clear your chat history.');
-                return;
-            }
-            if (confirm(`Are you sure you want to clear all your chat history?`)) {
-                const chatRef = db.ref('chat');
-                chatRef.orderByChild('senderName').equalTo(currentUser).once('value', (snapshot) => {
-                    const data = snapshot.val();
-                    if (data) {
-                        const updates = {};
-                        Object.keys(data).forEach(key => {
-                            const msg = data[key];
-                            if (msg.senderName === currentUser) {
-                                updates[key] = null;
-                            }
-                        });
-                        chatRef.update(updates).then(() => {
-                            messageIdSet.clear();
-                            // Reset UI without losing welcome message
-                            const welcomeMsg = document.getElementById('chatbotWelcomeMsg');
-                            messages.innerHTML = '';
-                            if (welcomeMsg) {
-                                messages.appendChild(welcomeMsg);
-                            } else {
-                                const newWelcome = document.createElement('div');
-                                newWelcome.className = 'msg-bot';
-                                newWelcome.id = 'chatbotWelcomeMsg';
-                                newWelcome.textContent = '👋 Hey! I\'m Assistant, your AI quantitative trading assistant. Ask me about signals, strategies, or anything!';
-                                messages.appendChild(newWelcome);
-                            }
-                            isContactAdminMode = false;
-                            hasContactedAdmin = false;
-                            unreadAdminMessages = 0;
-                            updateNotificationBadge();
-                            // Reload messages to ensure consistency
-                            loadUserMessages();
-                            alert('✅ All your chat messages have been cleared!');
-                        });
-                    } else {
-                        alert('No messages to clear.');
-                    }
-                });
-            }
-        });
-
-        // ============================================================
-        // 🔥 DELETE INDIVIDUAL MESSAGE
-        // ============================================================
-        function deleteMessage(msgId) {
-            if (confirm('Delete this message?')) {
-                const chatRef = db.ref('chat');
-                chatRef.child(msgId).remove().then(() => {
-                    messageIdSet.delete(msgId);
-                }).catch((error) => {
-                    console.error('Error deleting message:', error);
-                    alert('Failed to delete message. Please try again.');
-                });
-            }
-        }
-
-        // ============================================================
-        // 🔥 CHAT FUNCTIONS
-        // ============================================================
-        function isUserLoggedIn() {
-            return auth.currentUser !== null;
-        }
-
-        function getSenderName() {
-            const user = auth.currentUser;
-            if (user) {
-                const email = user.email || 'Customer';
-                return email.split('@')[0] || 'Customer';
-            }
-            return 'Guest';
-        }
-
-        function appendMessage(text, className, senderName = null, msgId = null) {
-            // Check if message already exists
-            if (msgId && messageIdSet.has(msgId)) {
-                return;
-            }
-            if (msgId) {
-                messageIdSet.add(msgId);
-            }
-            
-            const div = document.createElement('div');
-            div.className = className;
-            if (msgId) div.dataset.msgId = msgId;
-            
-            if (msgId) {
-                const deleteBtn = document.createElement('button');
-                deleteBtn.className = 'msg-delete-btn';
-                deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
-                deleteBtn.title = 'Delete this message';
-                deleteBtn.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    deleteMessage(msgId);
-                });
-                div.appendChild(deleteBtn);
-            }
-            
-            if (senderName) {
-                const nameSpan = document.createElement('span');
-                nameSpan.className = 'msg-sender';
-                if (senderName === 'Admin' && isUserLoggedIn()) {
-                    nameSpan.textContent = 'Admin:';
-                } else if (senderName === 'Admin' && !isUserLoggedIn()) {
-                    nameSpan.textContent = 'Support Team:';
-                    nameSpan.className = 'msg-sender support';
-                } else {
-                    nameSpan.textContent = senderName + ':';
-                }
-                div.appendChild(nameSpan);
-                const textSpan = document.createElement('span');
-                textSpan.textContent = text;
-                div.appendChild(textSpan);
-            } else {
-                div.textContent = text;
-            }
-            messages.appendChild(div);
-            messages.scrollTop = messages.scrollHeight;
-        }
-
-        function markAllAdminMessagesAsRead() {
-            const currentUser = getSenderName();
-            const chatRef = db.ref('chat');
-            chatRef.orderByChild('senderName').equalTo(currentUser).once('value', (snapshot) => {
-                const data = snapshot.val();
-                if (data) {
-                    Object.keys(data).forEach(key => {
-                        const msg = data[key];
-                        if (msg.sender === 'admin' && !msg.read) {
-                            chatRef.child(key).update({ read: true });
-                        }
-                    });
-                }
-            });
-            unreadAdminMessages = 0;
-            updateNotificationBadge();
-        }
-
-        function updateNotificationBadge() {
-            if (unreadAdminMessages > 0 && isUserLoggedIn()) {
-                notificationBadge.textContent = unreadAdminMessages > 9 ? '9+' : unreadAdminMessages;
-                notificationBadge.classList.add('show');
-            } else {
-                notificationBadge.classList.remove('show');
-            }
-        }
-
-        function loadUserMessages() {
-            const chatRef = db.ref('chat');
-            chatRef.off();
-            messageIdSet.clear();
-
-            chatRef.on('value', (snapshot) => {
-                const data = snapshot.val();
-                const currentUser = getSenderName();
-                const messagesList = [];
-                let unreadCount = 0;
-                let hasContactAdmin = false;
-
-                if (data) {
-                    Object.keys(data).forEach(key => {
-                        const msg = data[key];
-                        msg.id = key;
-
-                        // Only show messages that belong to this user
-                        if (msg.senderName === currentUser) {
-                            if (msg.sender === 'admin' && !msg.read) {
-                                unreadCount++;
-                            }
-                            messagesList.push(msg);
-                            
-                            // Check if user has contacted admin
-                            if (msg.sender === 'customer' && 
-                                (msg.message.toLowerCase().includes('contact admin') || 
-                                 msg.message.toLowerCase().includes('i want to contact admin') ||
-                                 msg.message.toLowerCase().includes('admin contact'))) {
-                                hasContactAdmin = true;
-                            }
-                        }
-                    });
-                }
-
-                // Sort messages by timestamp
-                messagesList.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-
-                // Clear and rebuild messages from scratch every time.
-                messageIdSet.clear();
-                const welcomeMsg = document.getElementById('chatbotWelcomeMsg');
-                messages.innerHTML = '';
-                if (welcomeMsg) {
-                    messages.appendChild(welcomeMsg);
-                } else {
-                    const newWelcome = document.createElement('div');
-                    newWelcome.className = 'msg-bot';
-                    newWelcome.id = 'chatbotWelcomeMsg';
-                    newWelcome.textContent = '👋 Hey! I\'m Assistant, your AI quantitative trading assistant. Ask me about signals, strategies, or anything!';
-                    messages.appendChild(newWelcome);
-                }
-
-                messagesList.forEach(msg => {
-                    if (msg.sender === 'admin') {
-                        const msgClass = isUserLoggedIn() ? 'msg-admin' : 'msg-support';
-                        const senderLabel = isUserLoggedIn() ? 'Admin' : 'Support Team';
-                        appendMessage(msg.message, msgClass, senderLabel, msg.id);
-                    } else if (msg.sender === 'customer') {
-                        appendMessage(msg.message, 'msg-user', null, msg.id);
-                    } else {
-                        appendMessage(msg.message, 'msg-bot', null, msg.id);
-                    }
-                });
-
-                // Mark unread admin messages as read if the panel is open
-                if (panel.classList.contains('open')) {
-                    messagesList.forEach(msg => {
-                        if (msg.sender === 'admin' && !msg.read) {
-                            db.ref('chat/' + msg.id).update({ read: true });
-                        }
-                    });
-                    unreadCount = 0;
-                }
-
-                unreadAdminMessages = unreadCount;
-                updateNotificationBadge();
-
-                // Check if contact admin mode should be active
-                const lastMsg = messagesList[messagesList.length - 1];
-                if (hasContactAdmin) {
-                    isContactAdminMode = true;
-                    hasContactedAdmin = true;
-                    // Remove quick replies if contact admin mode is active
-                    const quickGroup = document.querySelector('.quick-btn-group');
-                    if (quickGroup) quickGroup.remove();
-                } else {
-                    isContactAdminMode = false;
-                    hasContactedAdmin = false;
-                    // Only add quick replies if not in contact admin mode and no messages
-                    if (messagesList.length === 0) {
-                        addQuickReplies();
-                    } else {
-                        // Check if last message is from bot, then show quick replies
-                        const lastMsgCheck = messagesList[messagesList.length - 1];
-                        if (lastMsgCheck && lastMsgCheck.sender === 'bot') {
-                            addQuickReplies();
-                        } else if (lastMsgCheck && lastMsgCheck.sender === 'customer') {
-                            // Don't show quick replies after customer message
-                            const quickGroup = document.querySelector('.quick-btn-group');
-                            if (quickGroup) quickGroup.remove();
-                        } else {
-                            addQuickReplies();
-                        }
-                    }
-                }
-                isChatLoaded = true;
-                isFirstLoad = false;
-            });
-        }
-
-        function addQuickReplies() {
-            // Don't add quick replies if contact admin mode is active
-            if (isContactAdminMode || hasContactedAdmin) {
-                return;
-            }
-            // Remove existing quick replies first
-            const existing = document.querySelector('.quick-btn-group');
-            if (existing) existing.remove();
-            
-            const btnContainer = document.createElement('div');
-            btnContainer.className = 'quick-btn-group';
-            const replies = window._quickReplies || ["What is MD Auto Analyzer?", "How much is the Pricing?", "Is it rule-based possibility?"];
-            replies.forEach(label => {
-                const btn = document.createElement('button');
-                btn.textContent = label;
-                btn.addEventListener('click', () => {
-                    input.value = label;
-                    handleSend();
-                });
-                btnContainer.appendChild(btn);
-            });
-            messages.appendChild(btnContainer);
-            messages.scrollTop = messages.scrollHeight;
-        }
-
-        function showTypingIndicator() {
-            removeTypingIndicator();
-            const typingDiv = document.createElement('div');
-            typingDiv.className = 'msg-bot';
-            typingDiv.id = 'typing-indicator';
-            typingDiv.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
-            messages.appendChild(typingDiv);
-            messages.scrollTop = messages.scrollHeight;
-        }
-
-        function removeTypingIndicator() {
-            document.getElementById('typing-indicator')?.remove();
-        }
-
-        const defaultReplies = {
-            "what is mash quant?": "🧠 MD Auto Analyzer is a premium AI-powered quantitative trading platform that analyzes market data, generates high-probability trading signals, and automates strategies to help traders maximize profits.",
-            "how much is the pricing?": "💲 VIP packages:\n• 14 Days: $15\n• 1 Month: $25\n• Lifetime VIP: $199 (Popular)\nPay with USDT (TRC20 or BEP20).",
-            "is it rule-based possibility?": "✅ Yes! Our Pro and Institutional strategies have demonstrated up to rule-based possibility.",
-            "default": "🤖 I'm here to assist you! Ask me about signals, pricing, or anything about MD Auto Analyzer."
-        };
-
-        function getBotReply(query) {
-            const q = query.toLowerCase().trim();
-            for (const [key, reply] of Object.entries(defaultReplies)) {
-                if (q.includes(key) || key.includes(q)) {
-                    return reply;
+        auth.onAuthStateChanged(user => {
+            const uid = user ? user.uid : null;
+            if (uid !== chatUid) {
+                if (threadRef) threadRef.off();
+                chatUid = uid; thread = {}; threadRef = null; listening = false; chatError = ''; adminMode = false; helpLog = [];
+                if (uid) {
+                    threadRef = db.ref('supportChat/' + uid);
+                    listenThread();
                 }
             }
-            return defaultReplies.default;
-        }
-
-        function sendMessageToAdmin(message, senderName = 'Customer') {
-            db.ref('chat').push({
-                sender: 'customer',
-                senderName: senderName,
-                message: message,
-                timestamp: firebase.database.ServerValue.TIMESTAMP,
-                read: false
-            });
-        }
-
-        // ============================================================
-        // 🔥 MAIN HANDLE SEND - FIXED: No duplicates, no auto reply for contact admin
-        // ============================================================
-        function handleSend() {
-            const text = input.value.trim();
-            if (!text) return;
-            
-            // Prevent multiple sends
-            if (isProcessingMessage) return;
-            isProcessingMessage = true;
-            
-            const senderName = getSenderName();
-            
-            // Check if this is a contact admin message
-            const isContactAdmin = text.toLowerCase().includes('contact admin') || text.toLowerCase().includes('i want to contact admin');
-            
-            input.value = '';
-            
-            // Send to Firebase
-            db.ref('chat').push({
-                sender: 'customer',
-                senderName: senderName,
-                message: text,
-                timestamp: firebase.database.ServerValue.TIMESTAMP,
-                read: false
-            });
-            
-            if (isContactAdmin) {
-                // Activate contact admin mode - NO AUTO REPLY
-                isContactAdminMode = true;
-                hasContactedAdmin = true;
-                // Remove quick replies
-                const quickGroup = document.querySelector('.quick-btn-group');
-                if (quickGroup) quickGroup.remove();
-                isProcessingMessage = false;
-                return;
-            }
-            
-            // If already in contact admin mode, don't auto reply
-            if (isContactAdminMode || hasContactedAdmin) {
-                isProcessingMessage = false;
-                return;
-            }
-            
-            // For normal questions - show bot reply
-            showTypingIndicator();
-            setTimeout(() => {
-                removeTypingIndicator();
-                const reply = getBotReply(text);
-                db.ref('chat').push({
-                    sender: 'bot',
-                    senderName: senderName,
-                    message: reply,
-                    timestamp: firebase.database.ServerValue.TIMESTAMP,
-                    read: false
-                });
-                isProcessingMessage = false;
-            }, 600 + Math.random() * 400);
-        }
-
-        // ============================================================
-        // 🔥 CONTACT ADMIN BUTTON - Fixed: No auto reply
-        // ============================================================
-        document.getElementById('contactAdminBtn').addEventListener('click', function() {
-            const senderName = getSenderName();
-            if (!senderName || senderName === 'Guest') {
-                alert('Please login or register to contact admin.');
-                return;
-            }
-            isContactAdminMode = true;
-            hasContactedAdmin = true;
-
-            db.ref('chat').push({
-                sender: 'customer',
-                senderName: senderName,
-                message: 'I WANT TO CONTACT ADMIN',
-                timestamp: firebase.database.ServerValue.TIMESTAMP,
-                read: false
-            });
-            
-            // Remove quick replies
-            const quickGroup = document.querySelector('.quick-btn-group');
-            if (quickGroup) quickGroup.remove();
-            // NO AUTO REPLY
-        });
-
-        sendBtn.addEventListener('click', handleSend);
-        input.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                handleSend();
-            }
-        });
-
-        // ============================================================
-        // 🔥 AUTH STATE - Reset on new session
-        // ============================================================
-        auth.onAuthStateChanged((user) => {
-            setTimeout(() => {
-                // Reset all states
-                isContactAdminMode = false;
-                hasContactedAdmin = false;
-                isProcessingMessage = false;
-                messageIdSet.clear();
-                isChatLoaded = false;
-                isFirstLoad = true;
-                
-                messages.innerHTML = '';
-                const welcomeDiv = document.createElement('div');
-                welcomeDiv.className = 'msg-bot';
-                welcomeDiv.id = 'chatbotWelcomeMsg';
-                welcomeDiv.textContent = '👋 Hey! I\'m Assistant, your AI quantitative trading assistant. Ask me about signals, strategies, or anything!';
-                messages.appendChild(welcomeDiv);
-                loadUserMessages();
-            }, 500);
+            paintChat();
         });
 
         // ============================================================
@@ -2419,10 +2118,6 @@ try{firebase.analytics()}catch(e){}
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
         console.log('🚀 MD Auto Analyzer Loaded Successfully');
-        console.log('💬 Admin replies show notification badge on chat icon');
-        console.log('🗑️ Hover over any message to see delete button (user & admin)');
-        console.log('🧹 Click "Clear" button to delete all your chat messages');
-        console.log('📞 "I WANT TO CONTACT ADMIN" - No auto reply, only admin can reply');
     </script>
 <style>.md-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:50%;color:#fff;border:1px solid #ffffff40}.md-av{background:#3d6cb5;font-weight:700;font-size:14px}#mdBadge{position:absolute;top:-3px;right:-3px;min-width:18px;border-radius:9px;background:#ef4444;font-size:11px;line-height:18px;text-align:center}#mdBadge[hidden]{display:none}#mdPanel{position:absolute;top:52px;right:0;width:min(320px,70vw);max-height:60vh;overflow-y:auto;background:#fff;color:#0d1524;border-radius:12px;box-shadow:0 16px 40px #0006;padding:14px;z-index:60;font-size:14px}#mdPanel[hidden]{display:none}#mdList button{display:block;width:100%;text-align:left;padding:10px;border-top:1px solid #e6e9f2;color:#47516e}#mdList button.new{background:#eaf1ff;color:#0d1524;font-weight:700}</style>
 <script>
@@ -2455,5 +2150,132 @@ if(window.firebase&&firebase.apps.length)firebase.auth().onAuthStateChanged(u=>{
 })();
 </script>
 <style id="calm">*,*::before,*::after{animation:none!important;transition:color .15s,background-color .15s,border-color .15s!important}</style>
+<style>
+.cp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px;margin:26px auto 0}
+.cp input{flex:1;min-width:0;background:#0a111e;color:#fff;border:1px solid #3d6cb5;border-radius:10px;padding:11px;font-size:16px;text-transform:uppercase}
+.cp button{background:#3d6cb5;color:#fff;border-radius:10px;padding:11px 20px;font-weight:600}
+.cp p{width:100%;text-align:center;font-size:14px;color:#9db4d6}
+.vc .was{font-size:20px;color:#8a94ab;text-decoration:line-through;margin-right:8px}
+.vc .offer{background:#fde8e8;color:#b91c1c;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px}
+.vc .slots{font-weight:700;font-size:13px;color:#31599a}
+.vc:last-child{border-color:#d9e6ff;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.vc.pop{border-color:#3d6cb5;box-shadow:0 10px 30px rgba(61,108,181,.3)}
+.vc a.sold{background:#9aa4b2;pointer-events:none}
+</style>
+<script>
+/* Live prices, offers, slots, coupons (edited from admin.html) */
+(()=>{
+  const db=firebase.database();
+/* VIP package defaults + merge. Keep this block the same in index.html, vip.html and admin.html */
+const PLAN_DEFAULTS = {
+ "d14": {
+  "name": "14 Days",
+  "days": 14,
+  "price": 15,
+  "tagline": "Good for trying VIP.",
+  "features": "4 Confirmations Signal Engine (Manual)\nFull live signals with Load on Chart\nSMC zones and layers on your chart\nVIP-only update notifications\nVIP member badge"
+ },
+ "m1": {
+  "name": "1 Month",
+  "days": 30,
+  "price": 25,
+  "tagline": "For regular traders.",
+  "features": "Everything in 14 Days included\nAuto Chart Analyzer\nSupport for any broker\n7 Confirmations Signal Engine\nGold Killer (Real-Time BUY / SELL), Standard Access\nMulti-timeframe analysis alerts\nDaily market recap & setups\nPriority Support"
+ },
+ "m6": {
+  "name": "6 Months",
+  "days": 180,
+  "price": 99,
+  "tagline": "",
+  "features": ""
+ },
+ "life": {
+  "name": "Lifetime VIP",
+  "days": null,
+  "price": 199,
+  "tagline": "Pay once, never expires.",
+  "popular": true,
+  "features": "Everything in 1 Month included\nFull Gold Killer (Real-Time BUY / SELL) Engine\nAdvanced 7 Confirmations Signal Engine (Auto & Manual)\nFull Support for any broker (MT4/MT5 & TradingView)\n24/7 Direct Priority Support\nPermanent Lifetime Access (No renewals)\nAll Future Feature Updates & Beta Access\nExclusive VIP Member Badge (Lifetime Edition)\nPrivate Lifetime VIP Community Access"
+ }
+};
+const mergePlans = saved => [...new Set([...Object.keys(PLAN_DEFAULTS), ...Object.keys(saved)])].map(id => {
+  const d = PLAN_DEFAULTS[id] || {}, s = saved[id] || {};
+  return {...d, ...s, id, name:s.name || d.name || id, days:s.lifetime ? null : (s.days ?? d.days ?? null), price:+s.price > 0 ? +s.price : d.price};
+}).filter(p => !p.hidden && p.price).sort((a,b) => (a.days || 1e9) - (b.days || 1e9));
+  let plans={},coupon=null,couponRef=null;
+  const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+  const money=n=>'$'+(Math.round(n*100)/100);
+  const couponOk=k=>coupon&&coupon.active&&(!coupon.expires||coupon.expires>=today())
+    &&(!coupon.maxUses||(coupon.used||0)<coupon.maxUses)&&(!coupon.plan||coupon.plan==='all'||coupon.plan===k);
+
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+  const list=()=>mergePlans(plans).filter(p=>!p.off);
+
+  function render(){
+    const lines=[];
+    const cards=list().map(p=>{
+      const offer=+p.offerPrice>0&&+p.offerPrice<p.price&&(!p.offerEnds||p.offerEnds>=today());
+      const limited=p.slots!==undefined&&p.slots!==null&&p.slots!=='';
+      const sold=limited&&p.slots<=0;
+      let final=offer&&!sold?+p.offerPrice:p.price;
+      if(couponOk(p.id))final=Math.round(final*(100-coupon.percent))/100;
+
+      const card=el('div','vc'+(p.popular?' pop':''));
+      card.dataset.shop=p.id;
+      if(p.popular)card.append(el('span','vpop','POPULAR'));
+      const amount=el('strong');
+      if(final<p.price)amount.append(el('span','was',money(p.price)));
+      amount.append(money(final));
+      card.append(el('h3','',p.name),amount);
+      if(offer&&!sold)card.append(el('div','offer',(p.offerLabel||'Special offer')+(p.offerEnds?' (until '+p.offerEnds+')':'')));
+      if(limited)card.append(el('div','slots',sold?'Sold out':'Slots left: '+p.slots));
+      const about=[p.days?'About $'+(final/p.days).toFixed(2)+' a day.':'',p.tagline||''].join(' ').trim();
+      if(about)card.append(el('p','',about));
+      const perks=String(p.features||'').split('\n').map(t=>t.trim()).filter(Boolean);
+      if(perks.length){const ul=el('ul');ul.append(...perks.map(t=>el('li','',t)));card.append(ul)}
+      const link=el('a',sold?'sold':'',sold?'Sold out':'Choose '+p.name);
+      if(!sold)link.href='vip.html?plan='+encodeURIComponent(p.id)+(couponOk(p.id)?'&coupon='+encodeURIComponent(coupon.code):'');
+      card.append(link);
+      lines.push('• '+p.name+': '+money(offer&&!sold?+p.offerPrice:p.price)+(sold?' (Sold out)':''));
+      return card;
+    });
+    document.querySelector('#pricing .vg').replaceChildren(...cards);
+    if(typeof defaultReplies!=='undefined')
+      defaultReplies['how much is the pricing?']='💲 VIP packages:\n'+lines.join('\n')+'\nPay with USDT (TRC20 or BEP20).';
+  }
+
+  render();
+  db.ref('shop/plans').on('value',s=>{plans=s.val()||{};render()},e=>console.error('shop:',e.message));
+
+  const msg=t=>document.getElementById('cpMsg').textContent=t;
+  document.getElementById('cpForm').onsubmit=e=>{
+    e.preventDefault();
+    const code=document.getElementById('cpCode').value.trim().toUpperCase();
+    if(couponRef)couponRef.off();
+    coupon=null;render();
+    if(!/^[A-Z0-9_-]{3,30}$/.test(code))return msg('Invalid coupon code.');
+    couponRef=db.ref('coupons/'+code);
+    couponRef.on('value',s=>{
+      coupon=s.val()?{...s.val(),code}:null;render();
+      const ok=list().filter(p=>couponOk(p.id));
+      if(ok.length)msg(code+' applied: '+coupon.percent+'% off'+(coupon.plan&&coupon.plan!=='all'?' on '+ok[0].name:'')+'. It carries over to checkout.');
+      else msg('This coupon is invalid or has expired.');
+    },()=>msg('Could not check the coupon.'));
+  };
+})();
+</script>
+<script>
+/* Save login details so admin.html can list members */
+firebase.auth().onAuthStateChanged(u=>{
+  if(!u)return;
+  const d={email:u.email||'',provider:(u.providerData[0]||{}).providerId||'',
+    createdAt:Date.parse(u.metadata.creationTime)||null,lastLogin:firebase.database.ServerValue.TIMESTAMP};
+  const ref=firebase.database().ref('users/'+u.uid);
+  ref.update(d).catch(e=>console.error('profile sync:',e.message));
+  const beat=()=>{if(!document.hidden&&firebase.auth().currentUser)ref.child('lastSeenAt').set(firebase.database.ServerValue.TIMESTAMP).catch(()=>{})};
+  beat();clearInterval(window.mdBeat);window.mdBeat=setInterval(beat,60000);
+  if(u.displayName)ref.child('name').transaction(n=>n===null?u.displayName:undefined);
+});
+</script>
 </body>
 </html>
