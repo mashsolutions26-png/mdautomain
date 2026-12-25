@@ -1840,11 +1840,22 @@ try{firebase.analytics()}catch(e){}
             ? 'Admin chat is not available yet (PERMISSION_DENIED). The site owner needs to publish the new database rules.'
             : 'Message not sent: ' + e.message;
 
+// turns web addresses in a message into links; everything else stays plain text
+function linkify(text){
+  return String(text ?? '').split(/((?:https?:\/\/|www\.|t\.me\/)[^\s<>"]+)/gi).flatMap((part, i) => {
+    if(!(i % 2)) return part ? [part] : [];
+    const url = part.replace(/[.,!?;:)\]}'*]+$/, ''), a = document.createElement('a');
+    a.href = /^https?:/i.test(url) ? url : 'https://' + url;
+    a.textContent = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.style.cssText = 'color:inherit;text-decoration:underline;overflow-wrap:anywhere';
+    return [a, part.slice(url.length)];
+  });
+}
         function bubble(cls, text) {
             const d = document.createElement('div');
             d.className = cls;
             d.style.whiteSpace = 'pre-line';
-            d.textContent = text;
+            d.append(...linkify(text));
             return d;
         }
         const threadList = () => Object.values(thread.messages || {}).sort((a, b) => (a.at || 0) - (b.at || 0));
@@ -1864,23 +1875,6 @@ try{firebase.analytics()}catch(e){}
             threadRef.on('value', s => { chatError = ''; thread = s.val() || {}; paintChat(); },
                 e => { listening = false; console.error('chat:', e.message); chatError = errorText(e); paintChat(); });
         }
-
-        // analyzer login, read from the member's own purchase records
-        let loginInfo = null, loginRef = null;
-        firebase.auth().onAuthStateChanged(user => {
-            if (loginRef) loginRef.off();
-            loginRef = null; loginInfo = null;
-            if (!user) return paintChat();
-            loginRef = db.ref('purchases/' + user.uid);
-            loginRef.on('value', s => {
-                const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(new Date());
-                loginInfo = Object.values(s.val() || {})
-                    .filter(p => p.login && (p.endAt === 'lifetime' || p.endAt >= today))
-                    .map(p => p.login).sort((a, b) => b.createdAt - a.createdAt)[0] || null;
-                paintChat();
-            }, e => console.error('login details:', e.message));
-        });
-        const loginBubbles = () => loginInfo ? [bubble('msg-admin', '🔑 Your Chart Analyzer Login\nLink: https://mdvip-bot.github.io/mdanalyzer/analyzer.html\nEmail: ' + loginInfo.email + '\nPassword: ' + loginInfo.password)] : [];
 
         function paintChat() {
             const n = unread().length;
@@ -1905,7 +1899,7 @@ try{firebase.analytics()}catch(e){}
                     b.addEventListener('click', () => askHelp(item.q, item));
                     quick.appendChild(b);
                 });
-                messages.replaceChildren(welcome, ...loginBubbles(), ...helpLog.map(m => bubble(m.cls, m.text)), quick);
+                messages.replaceChildren(welcome, ...helpLog.map(m => bubble(m.cls, m.text)), quick);
             }
             messages.scrollTop = messages.scrollHeight;
             markRead();
